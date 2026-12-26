@@ -1,0 +1,8 @@
+chrony running
+cron running
+kathavan-api running
+nginx running
+prometheus-node-exporter running
+rsyslog running
+ssh running
+unattended-upgrades running

@@ -1,0 +1,22 @@
+{
+  "hostname": "web-01",
+  "collected_at": "2026-12-09T05:30:38Z",
+  "os": {
+    "name": "Ubuntu",
+    "version": "22.04.5 LTS",
+    "codename": "jammy"
+  },
+  "kernel": "5.15.0-126-generic",
+  "cpu_count": 2,
+  "memory_gb": 4,
+  "disk_root_gb": 40,
+  "private_ip": "10.20.3.31",
+  "cloud_tags": {
+    "role": "web",
+    "env": "production",
+    "team": "platform"
+  },
+  "timezone": "Etc/UTC",
+  "uptime_days": 32,
+  "clock_offset_ms": 1
+}

@@ -1,0 +1,37 @@
+== api-01 (api) ==
+ 1. Time zone is Etc/UTC             OK
+ 2. Package versions                 OK
+ 3. No forbidden packages            OK
+ 4. Required services running        OK
+ 5. SSH PermitRootLogin is no        OK
+ 6. SSH PasswordAuthentication is no OK
+ 7. SSH MaxAuthTries is 3            DIFFERENT  <- is 6
+ 8. SSH X11Forwarding is no          DIFFERENT  <- is yes
+ 9. Kernel settings                  OK
+10. Accounts                         DIFFERENT  <- extra account sanjib
+
+== api-02 (api) ==
+ 1. Time zone is Etc/UTC             OK
+ 2. Package versions                 OK
+ 3. No forbidden packages            OK
+ 4. Required services running        OK
+ 5. SSH PermitRootLogin is no        OK
+ 6. SSH PasswordAuthentication is no OK
+ 7. SSH MaxAuthTries is 3            OK
+ 8. SSH X11Forwarding is no          OK
+ 9. Kernel settings                  OK
+10. Accounts                         DIFFERENT  <- extra account sanjib
+
+== web-01 (web) ==
+ 1. Time zone is Etc/UTC             OK
+ 2. Package versions                 OK
+ 3. No forbidden packages            OK
+ 4. Required services running        OK
+ 5. SSH PermitRootLogin is no        OK
+ 6. SSH PasswordAuthentication is no OK
+ 7. SSH MaxAuthTries is 3            OK
+ 8. SSH X11Forwarding is no          OK
+ 9. Kernel settings                  DIFFERENT  <- net.ipv4.tcp_syncookies is 0, should be 1
+10. Accounts                         OK
+
+5 checks are DIFFERENT

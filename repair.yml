@@ -1,0 +1,74 @@
+---
+# Repairs two differences. NOT run on any real server.
+# Preview first:  ansible-playbook -i inventory.ini repair.yml --check --diff
+
+- name: "Repair 1: remove the account of a person who has left"
+  hosts: api-01:api-02
+  become: true
+  serial: 1            # one server at a time; api-01 is the test server
+  any_errors_fatal: true
+  tasks:
+    - name: Look for the account
+      ansible.builtin.command: getent passwd sanjib
+      register: sanjib
+      changed_when: false
+      failed_when: sanjib.rc not in [0, 2]
+      check_mode: false
+
+    - name: Block new logins, including SSH keys
+      ansible.builtin.user:
+        name: sanjib
+        expires: 0
+        password_lock: true
+        shell: /usr/sbin/nologin
+      when: sanjib.rc == 0
+
+    - name: End any running processes of the account
+      ansible.builtin.command: pkill -KILL -u sanjib
+      register: killed
+      changed_when: killed.rc == 0
+      failed_when: killed.rc not in [0, 1]
+      when: sanjib.rc == 0
+
+    - name: Remove the account (the home folder is kept for review)
+      ansible.builtin.user:
+        name: sanjib
+        state: absent
+        remove: false
+
+- name: "Repair 2: fix two SSH settings on api-01"
+  hosts: api-01
+  become: true
+  tasks:
+    - name: Set MaxAuthTries and X11Forwarding
+      ansible.builtin.replace:
+        path: /etc/ssh/sshd_config
+        regexp: '^[ \t]*{{ item.key }}[ \t]+[^\r\n]*'
+        replace: '{{ item.key }} {{ item.value }}'
+        validate: /usr/sbin/sshd -t -f %s
+        backup: true
+      loop:
+        - { key: MaxAuthTries, value: "3" }
+        - { key: X11Forwarding, value: "no" }
+      notify: Reload ssh
+
+    - name: Reload now, so the result can be checked
+      ansible.builtin.meta: flush_handlers
+
+    - name: Read the settings sshd really uses
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: effective
+      changed_when: false
+
+    - name: Confirm the repair
+      ansible.builtin.assert:
+        that:
+          - "'maxauthtries 3' in effective.stdout_lines"
+          - "'x11forwarding no' in effective.stdout_lines"
+      when: not ansible_check_mode
+
+  handlers:
+    - name: Reload ssh
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded

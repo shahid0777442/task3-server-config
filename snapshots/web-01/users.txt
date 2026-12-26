@@ -1,0 +1,6 @@
+nodeexp:998:nodeexp:/usr/sbin/nologin
+ubuntu:1000:adm,sudo,ubuntu:/bin/bash
+deploy:1001:deploy:/bin/bash
+debasish:1101:adm,sudo:/bin/bash
+lipsa:1102:adm:/bin/bash
+farhan:1103:adm,sudo:/bin/bash
